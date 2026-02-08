@@ -25,26 +25,26 @@ export function Hero() {
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
             <h2 className="text-primary font-medium tracking-[0.2em] mb-4 text-sm uppercase">
-              Premium Automotive Care
+              Diona Premium Detailing
             </h2>
-            <h1 className="text-5xl md:text-7xl font-display font-bold text-white mb-6 leading-tight">
-              Restore <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-white/50">
-                Clarity & Vision
+            <h1 className="text-6xl md:text-8xl font-display font-bold text-white mb-6 leading-tight">
+              DIONA <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-white/50 text-5xl md:text-7xl">
+                Savršen Sjaj Farova
               </span>
             </h1>
             <p className="text-lg md:text-xl text-gray-400 mb-8 max-w-xl leading-relaxed font-light">
-              Diona specializes in professional headlight restoration and protection. 
-              We bring back the showroom shine and ensure your safety on the road.
+              Diona je specijalizovana za profesionalno poliranje i zaštitu farova. 
+              Vraćamo fabrički sjaj i osiguravamo vašu bezbednost na putu.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button size="lg" className="bg-primary hover:bg-primary/90 text-white rounded-full px-8 h-12 text-base">
-                Book Appointment
+              <Button size="lg" className="bg-primary hover:bg-primary/90 text-white rounded-full px-10 h-14 text-lg">
+                Zakažite Termin
               </Button>
-              <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white/10 rounded-full px-8 h-12 text-base group">
-                Our Services
-                <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white/10 rounded-full px-10 h-14 text-lg group">
+                Naše Usluge
+                <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Button>
             </div>
           </motion.div>

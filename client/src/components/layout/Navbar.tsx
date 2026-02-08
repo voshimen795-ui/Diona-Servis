@@ -17,9 +17,9 @@ export function Navbar() {
   }, []);
 
   const navLinks = [
-    { name: "Services", href: "#services" },
-    { name: "Process", href: "#process" },
-    { name: "About", href: "#about" },
+    { name: "Usluge", href: "#services" },
+    { name: "Proces", href: "#process" },
+    { name: "O nama", href: "#about" },
   ];
 
   return (
@@ -50,7 +50,7 @@ export function Navbar() {
             </a>
           ))}
           <Button className="bg-primary hover:bg-primary/90 text-white rounded-full px-6">
-            Contact Us
+            Kontakt
           </Button>
         </div>
 
@@ -77,7 +77,7 @@ export function Navbar() {
             </a>
           ))}
           <Button className="w-full bg-primary hover:bg-primary/90 text-white rounded-full">
-            Contact Us
+            Kontakt
           </Button>
         </div>
       )}

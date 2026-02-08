@@ -5,14 +5,14 @@ import { Button } from "@/components/ui/button";
 
 const beforeImages = [
   "/media/1000010621.jpg",
-  "/media/1000010624.jpg",
+  "/media/1000010653.jpg",
   "/media/1000010627.jpg",
 ];
 
 const afterImages = [
   "/media/1000010630.jpg",
-  "/media/1000010653.jpg",
   "/media/1000010656.jpg",
+  "/media/1000010624.jpg",
 ];
 
 export function GalleryPreview() {
@@ -29,7 +29,7 @@ export function GalleryPreview() {
 
         {/* Pre (Before) */}
         <div className="mb-12">
-          <h3 className="text-3xl md:text-5xl font-display font-bold text-white mb-8">Pre</h3>
+          <h3 className="text-3xl md:text-5xl font-display font-bold text-white mb-8 text-center">Pre</h3>
           <div className="grid grid-cols-3 gap-4 md:gap-6">
             {beforeImages.map((src, index) => (
               <motion.div
@@ -55,7 +55,7 @@ export function GalleryPreview() {
 
         {/* Posle (After) */}
         <div className="mb-12">
-          <h3 className="text-3xl md:text-5xl font-display font-bold text-white mb-8">Posle</h3>
+          <h3 className="text-3xl md:text-5xl font-display font-bold text-white mb-8 text-center">Posle</h3>
           <div className="grid grid-cols-3 gap-4 md:gap-6">
             {afterImages.map((src, index) => (
               <motion.div

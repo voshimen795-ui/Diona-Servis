@@ -1,8 +1,36 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { CheckCircle, Loader2 } from "lucide-react";
 
 export function Contact() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || !email.trim() || !message.trim()) return;
+
+    setStatus("loading");
+    try {
+      const res = await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message }),
+      });
+      if (!res.ok) throw new Error();
+      setStatus("success");
+      setName("");
+      setEmail("");
+      setMessage("");
+    } catch {
+      setStatus("error");
+    }
+  };
+
   return (
     <section className="py-32 bg-background relative border-t border-white/5">
       <div className="container mx-auto px-6 max-w-4xl">
@@ -18,30 +46,80 @@ export function Contact() {
         <div className="bg-card border border-white/5 rounded-3xl p-8 md:p-16 shadow-2xl relative overflow-hidden group">
           <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -mr-32 -mt-32 transition-transform duration-700 group-hover:scale-150" />
           
-          <form className="space-y-8 relative z-10">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="space-y-3">
-                <label className="text-xs font-medium text-gray-500 uppercase tracking-widest ml-1">Ime i Prezime</label>
-                <Input placeholder="Marko Marković" className="bg-background/50 border-white/10 text-white placeholder:text-gray-700 focus:border-primary/50 h-14 text-lg rounded-xl" />
-              </div>
-              <div className="space-y-3">
-                <label className="text-xs font-medium text-gray-500 uppercase tracking-widest ml-1">Email Adresa</label>
-                <Input type="email" placeholder="marko@email.com" className="bg-background/50 border-white/10 text-white placeholder:text-gray-700 focus:border-primary/50 h-14 text-lg rounded-xl" />
-              </div>
+          {status === "success" ? (
+            <div className="text-center py-16 relative z-10">
+              <CheckCircle className="w-16 h-16 text-primary mx-auto mb-6" />
+              <h4 className="text-3xl font-display font-bold text-white mb-4">Hvala Vam!</h4>
+              <p className="text-gray-400 text-lg mb-8">Vaš upit je uspešno poslat. Javićemo Vam se u najkraćem roku.</p>
+              <Button
+                onClick={() => setStatus("idle")}
+                variant="outline"
+                className="border-white/20 text-white hover:bg-white/10 rounded-full px-8"
+              >
+                Pošaljite Novi Upit
+              </Button>
             </div>
-            
-            <div className="space-y-3">
-              <label className="text-xs font-medium text-gray-500 uppercase tracking-widest ml-1">Vaša Poruka</label>
-              <Textarea 
-                placeholder="Opišite vaše vozilo i željenu uslugu..." 
-                className="bg-background/50 border-white/10 text-white placeholder:text-gray-700 focus:border-primary/50 min-h-[160px] text-lg rounded-xl" 
-              />
-            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-8 relative z-10">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div className="space-y-3">
+                  <label className="text-xs font-medium text-gray-500 uppercase tracking-widest ml-1">Ime i Prezime</label>
+                  <Input
+                    data-testid="input-name"
+                    placeholder="Marko Marković"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    required
+                    className="bg-background/50 border-white/10 text-white placeholder:text-gray-700 focus:border-primary/50 h-14 text-lg rounded-xl"
+                  />
+                </div>
+                <div className="space-y-3">
+                  <label className="text-xs font-medium text-gray-500 uppercase tracking-widest ml-1">Email Adresa</label>
+                  <Input
+                    data-testid="input-email"
+                    type="email"
+                    placeholder="marko@email.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                    className="bg-background/50 border-white/10 text-white placeholder:text-gray-700 focus:border-primary/50 h-14 text-lg rounded-xl"
+                  />
+                </div>
+              </div>
+              
+              <div className="space-y-3">
+                <label className="text-xs font-medium text-gray-500 uppercase tracking-widest ml-1">Vaša Poruka</label>
+                <Textarea
+                  data-testid="input-message"
+                  placeholder="Opišite vaše vozilo i željenu uslugu..."
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  required
+                  className="bg-background/50 border-white/10 text-white placeholder:text-gray-700 focus:border-primary/50 min-h-[160px] text-lg rounded-xl"
+                />
+              </div>
 
-            <Button className="w-full bg-primary hover:bg-primary/90 text-white font-bold py-8 rounded-2xl text-xl transition-all duration-500 hover:shadow-[0_0_30px_rgba(var(--primary),0.4)] hover:scale-[1.01]">
-              Pošaljite Upit
-            </Button>
-          </form>
+              {status === "error" && (
+                <p className="text-red-400 text-sm">Došlo je do greške. Pokušajte ponovo.</p>
+              )}
+
+              <Button
+                data-testid="button-submit"
+                type="submit"
+                disabled={status === "loading"}
+                className="w-full bg-primary hover:bg-primary/90 text-white font-bold py-8 rounded-2xl text-xl transition-all duration-500 hover:shadow-[0_0_30px_rgba(var(--primary),0.4)] hover:scale-[1.01] disabled:opacity-50"
+              >
+                {status === "loading" ? (
+                  <span className="flex items-center justify-center gap-3">
+                    <Loader2 className="w-6 h-6 animate-spin" />
+                    Slanje...
+                  </span>
+                ) : (
+                  "Pošaljite Upit"
+                )}
+              </Button>
+            </form>
+          )}
         </div>
       </div>
     </section>

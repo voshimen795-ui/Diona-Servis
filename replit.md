@@ -31,6 +31,9 @@ Glavna stranica se sastoji od sledećih delova, redom odozgo ka dole:
 ### Galerija stranica (/galerija)
 Posebna stranica sa kompletnom kolekcijom fotografija i video snimaka. Ima filtriranje — može se prikazati sve, samo fotografije ili samo video. Klikom na fotografiju otvara se uvećani prikaz (lightbox) sa navigacijom levo/desno.
 
+### Admin panel (/admin)
+Zaštićena stranica za vlasnika servisa. Pristup je sa lozinkom (podešena u okruženju kao ADMIN_PASSWORD). Ovde se vide svi upiti iz kontakt forme — ime, email, poruka, datum. Moguće je označiti upit kao pročitan/nepročitan, odgovoriti na email, ili obrisati upit. Sesija ostaje aktivna 24 sata.
+
 ## Društvene mreže
 - Instagram: https://www.instagram.com/dionaservisbg/
 - TikTok: https://www.tiktok.com/@dionaservisbg

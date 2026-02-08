@@ -44,24 +44,24 @@ export function Navbar() {
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent",
         isScrolled
-          ? "bg-background/90 backdrop-blur-md border-white/10 py-3"
-          : "bg-transparent py-6"
+          ? "bg-background/90 backdrop-blur-md border-white/10 py-4"
+          : "bg-transparent py-7"
       )}
     >
       <div className="container mx-auto px-6 flex items-center justify-between">
         <div className="flex items-center gap-8">
           <Link href="/">
-            <a className="text-2xl font-display font-bold tracking-widest text-white uppercase hover:opacity-80 transition-opacity">
+            <a className="text-3xl font-display font-bold tracking-widest text-white uppercase hover:opacity-80 transition-opacity">
               Diona
             </a>
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden md:flex items-center space-x-1 border border-white/10 rounded-full px-1 py-1 bg-white/[0.03] backdrop-blur-sm">
+          <div className="hidden md:flex items-center space-x-1 border border-white/10 rounded-full px-1.5 py-1.5 bg-white/[0.03] backdrop-blur-sm">
             {navLinks.map((link) =>
               'isPage' in link && link.isPage ? (
                 <Link key={link.name} href={link.href}>
-                  <a className="px-5 py-2 text-sm font-display font-semibold text-gray-300 hover:text-white hover:bg-white/10 rounded-full transition-all tracking-wide">
+                  <a className="px-6 py-2.5 text-base font-display font-semibold text-gray-300 hover:text-white hover:bg-white/10 rounded-full transition-all tracking-wide">
                     {link.name}
                   </a>
                 </Link>
@@ -69,7 +69,7 @@ export function Navbar() {
                 <a
                   key={link.name}
                   href={link.href}
-                  className="px-5 py-2 text-sm font-display font-semibold text-gray-300 hover:text-white hover:bg-white/10 rounded-full transition-all tracking-wide"
+                  className="px-6 py-2.5 text-base font-display font-semibold text-gray-300 hover:text-white hover:bg-white/10 rounded-full transition-all tracking-wide"
                 >
                   {link.name}
                 </a>
@@ -79,7 +79,7 @@ export function Navbar() {
         </div>
 
         <div className="hidden md:flex items-center gap-6">
-          <div className="flex items-center gap-3 border border-white/10 rounded-full px-4 py-2 bg-white/[0.03] backdrop-blur-sm">
+          <div className="flex items-center gap-3 border border-white/10 rounded-full px-5 py-2.5 bg-white/[0.03] backdrop-blur-sm">
             {socialLinks.map((social) => (
               <a
                 key={social.label}
@@ -87,12 +87,12 @@ export function Navbar() {
                 className="text-gray-400 hover:text-primary transition-colors group"
                 aria-label={social.label}
               >
-                <social.icon className="w-5 h-5 transition-transform group-hover:scale-110" />
+                <social.icon className="w-[22px] h-[22px] transition-transform group-hover:scale-110" />
               </a>
             ))}
           </div>
           <a href="#contact">
-            <Button className="bg-primary hover:bg-primary/90 text-white rounded-full px-8 font-display font-bold shadow-lg shadow-primary/20 border border-primary/30">
+            <Button className="bg-primary hover:bg-primary/90 text-white rounded-full px-9 py-5 font-display font-bold shadow-lg shadow-primary/20 border border-primary/30 text-base">
               Kontakt
             </Button>
           </a>

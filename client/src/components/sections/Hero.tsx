@@ -28,12 +28,12 @@ export function Hero() {
               Diona Premium Detailing
             </h2>
             <h1 className="text-7xl md:text-9xl font-display font-bold mb-6 leading-tight tracking-tighter relative">
-              <span className="relative z-10 inline-block text-transparent bg-clip-text bg-gradient-to-br from-white via-white to-primary animate-gradient-x drop-shadow-[0_0_15px_rgba(255,255,255,0.4)]">
+              <span className="relative z-10 inline-block text-transparent bg-clip-text bg-gradient-to-br from-white via-white to-primary animate-gradient-x drop-shadow-[0_0_12px_rgba(255,255,255,0.3)]">
                 DIONA
               </span>
-              {/* Layered Glows */}
-              <div className="absolute inset-0 -z-10 blur-3xl opacity-30 bg-primary translate-y-4" />
-              <div className="absolute inset-0 -z-10 blur-2xl opacity-20 bg-white" />
+              {/* Layered Glows - reduced intensity */}
+              <div className="absolute inset-0 -z-10 blur-3xl opacity-25 bg-primary translate-y-4" />
+              <div className="absolute inset-0 -z-10 blur-2xl opacity-15 bg-white" />
               
               <br />
               <span className="text-white/90 text-4xl md:text-6xl tracking-normal block mt-2 drop-shadow-sm">

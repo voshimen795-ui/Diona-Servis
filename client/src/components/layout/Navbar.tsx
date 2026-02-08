@@ -57,12 +57,12 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden md:flex items-center space-x-1">
+          <div className="hidden md:flex items-center space-x-1 border border-white/10 rounded-full px-1 py-1 bg-white/[0.03] backdrop-blur-sm">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className="px-4 py-2 text-sm font-display font-semibold text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-all tracking-wide"
+                className="px-5 py-2 text-sm font-display font-semibold text-gray-300 hover:text-white hover:bg-white/10 rounded-full transition-all tracking-wide"
               >
                 {link.name}
               </a>
@@ -71,7 +71,7 @@ export function Navbar() {
         </div>
 
         <div className="hidden md:flex items-center gap-6">
-          <div className="flex items-center gap-4 border-r border-white/10 pr-6">
+          <div className="flex items-center gap-3 border border-white/10 rounded-full px-4 py-2 bg-white/[0.03] backdrop-blur-sm">
             {socialLinks.map((social) => (
               <a
                 key={social.label}
@@ -83,7 +83,7 @@ export function Navbar() {
               </a>
             ))}
           </div>
-          <Button className="bg-primary hover:bg-primary/90 text-white rounded-full px-8 font-display font-bold shadow-lg shadow-primary/20">
+          <Button className="bg-primary hover:bg-primary/90 text-white rounded-full px-8 font-display font-bold shadow-lg shadow-primary/20 border border-primary/30">
             Kontakt
           </Button>
         </div>

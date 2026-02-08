@@ -30,7 +30,7 @@ export function Navbar() {
   const navLinks = [
     { name: "Usluge", href: "#services" },
     { name: "Galerija", href: "/galerija", isPage: true },
-    { name: "O nama", href: "#about" },
+    { name: "O nama", href: "#contact" },
   ];
 
   const socialLinks = [

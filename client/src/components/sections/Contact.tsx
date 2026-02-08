@@ -32,7 +32,7 @@ export function Contact() {
   };
 
   return (
-    <section className="py-32 bg-background relative border-t border-white/5">
+    <section id="contact" className="py-32 bg-background relative border-t border-white/5">
       <div className="container mx-auto px-6 max-w-4xl">
         <div className="text-center mb-16">
           <h2 className="text-primary font-medium tracking-[0.2em] mb-4 text-sm uppercase">

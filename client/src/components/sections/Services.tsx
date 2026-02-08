@@ -206,7 +206,7 @@ export function Services() {
                   onClick={() => {
                     setSelectedService(null);
                     setTimeout(() => {
-                      document.querySelector("section.py-32.bg-background.border-t")?.scrollIntoView({ behavior: "smooth" });
+                      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
                     }, 300);
                   }}
                   className="w-full bg-primary hover:bg-primary/90 text-white font-bold py-6 rounded-2xl text-lg"

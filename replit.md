@@ -1,39 +1,51 @@
-# Diona - Premium Headlight Polishing Website
+# Objašnjenje Rada - Diona Web Sajt
 
-## Overview
-Business website for Diona, a headlight polishing and automotive detailing service. Built with a sleek navy blue and charcoal design in Serbian language.
+## Šta je urađeno
 
-## Recent Changes
-- 2026-02-08: Initial build with hero, services, about, contact sections
-- 2026-02-08: Translated to Serbian, added warranty stickers, gradient logo, social icons
-- 2026-02-08: Full-stack conversion - contact form now saves to PostgreSQL database
-- 2026-02-08: Interactive service cards with detailed pricing modals
-- 2026-02-08: Gallery preview section on homepage + dedicated /galerija page with photo/video filtering and lightbox
+Napravljen je kompletni poslovni sajt za **Diona** — servis za restauraciju farova i auto detailing iz Beograda. Sajt je dizajniran u tamno plavoj i tamno sivoj boji, sa modernim i premium izgledom. Sav tekst je na srpskom jeziku.
 
-## Project Architecture
-- **Frontend**: React + Vite + Tailwind v4 + Framer Motion
-- **Backend**: Express.js with API routes
-- **Database**: PostgreSQL with Drizzle ORM
-- **Routing**: wouter (frontend), Express (backend API)
-- **Fonts**: Outfit (display), Inter (body)
+## Stranice
 
-### Key Files
-- `client/src/pages/Home.tsx` - Main landing page
-- `client/src/pages/Gallery.tsx` - Full gallery page with filtering and lightbox
-- `client/src/components/sections/` - Hero, Services, About, GalleryPreview, Contact sections
-- `client/public/media/` - 6 photos (.jpg) + 6 videos (.mp4)
-- `client/src/components/layout/` - Navbar, Footer
-- `shared/schema.ts` - Database schema (inquiries table)
-- `server/routes.ts` - API routes (POST/GET /api/inquiries)
-- `server/storage.ts` - Database storage interface
-- `server/db.ts` - Database connection
+### Glavna stranica (/)
+Glavna stranica se sastoji od sledećih delova, redom odozgo ka dole:
 
-### API Endpoints
-- `POST /api/inquiries` - Submit contact form (name, email, message)
-- `GET /api/inquiries` - List all inquiries
+1. **Navigacija (Navbar)** — Fiksirana na vrhu stranice. Sadrži logo "DIONA", linkove ka sekcijama (Usluge, Galerija, O nama), ikonice za Instagram i TikTok (povezane sa pravim profilima), i dugme "Kontakt" koje vodi do kontakt forme.
 
-## User Preferences
-- Language: Serbian
-- Colors: Deep navy blue + charcoal
-- Style: Clean, modern, premium automotive aesthetic
-- Social: Instagram, TikTok, Gmail icons (black/blue themed)
+2. **Hero sekcija** — Veliki baner sa glavnim naslovom i pozivom na akciju. Prva stvar koju posetilac vidi.
+
+3. **Usluge i Cene** — Četiri kartice sa uslugama:
+   - Klima Uređaji (punjenje 5k, dezinfekcija 3k, combo 6.5k)
+   - Softverske Greške (DPF, EGR, AdBlue rešenja)
+   - Restauracija Farova (5k sa polimerizacijom)
+   - Chip Tuning Stage 1 (150-300€)
+   - Svaka kartica je klikabilna i otvara popup prozor sa detaljnim cenama, opisom i garancijom.
+
+4. **O nama** — Sekcija o brendu Diona sa slikom i ključnim prednostima (profesionalna oprema, iskusni tehničari, garancija, mobilna usluga).
+
+5. **Pre / Posle galerija** — Prikaz 3 fotografije "Pre" tretmana i 3 fotografije "Posle" tretmana. Dugme "Pogledajte Sve Radove" vodi na posebnu stranicu galerije.
+
+6. **Kontakt forma** — Forma za slanje upita (ime, email, poruka). Podaci se čuvaju u bazi podataka.
+
+7. **Footer** — Logo, copyright tekst, i linkovi ka društvenim mrežama.
+
+### Galerija stranica (/galerija)
+Posebna stranica sa kompletnom kolekcijom fotografija i video snimaka. Ima filtriranje — može se prikazati sve, samo fotografije ili samo video. Klikom na fotografiju otvara se uvećani prikaz (lightbox) sa navigacijom levo/desno.
+
+## Društvene mreže
+- Instagram: https://www.instagram.com/dionaservisbg/
+- TikTok: https://www.tiktok.com/@dionaservisbg
+
+## Medijski fajlovi
+Slike i video snimci se nalaze u folderu `client/public/media/`. Tu je 6 fotografija (.jpg) i 6 video snimaka (.mp4).
+
+## Tehnički detalji
+- **Frontend**: React + Vite + Tailwind CSS + Framer Motion (animacije)
+- **Backend**: Express.js server
+- **Baza podataka**: PostgreSQL (čuva upite iz kontakt forme)
+- **Fontovi**: Outfit (naslovi), Inter (tekst)
+- **Boje**: Tamno plava (primary) + tamno siva (background)
+
+## Korisničke Preference
+- Jezik: Srpski
+- Stil: Čist, moderan, premium auto estetika
+- Navigacija: Usluge, Galerija (posebna stranica), O nama, Kontakt (dugme)

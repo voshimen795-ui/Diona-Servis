@@ -66,36 +66,35 @@
 }
 
 :root {
-  /* Dark Mode Default for that sleek automotive look */
-  --background: 222 15% 10%; /* Charcoal Dark */
-  --foreground: 210 20% 98%; /* White smoke */
+  --background: 222 15% 8%; /* Darker charcoal */
+  --foreground: 210 20% 98%;
 
-  --card: 222 15% 13%;
+  --card: 222 15% 12%;
   --card-foreground: 210 20% 98%;
 
-  --popover: 222 15% 10%;
+  --popover: 222 15% 8%;
   --popover-foreground: 210 20% 98%;
 
-  --primary: 215 50% 45%; /* Deep Royal Navy Blue - Richer */
+  --primary: 215 70% 50%; /* Slightly more vibrant navy */
   --primary-foreground: 0 0% 100%;
 
-  --secondary: 220 10% 20%; /* Dark Grey */
+  --secondary: 220 10% 15%;
   --secondary-foreground: 210 20% 98%;
 
-  --muted: 220 10% 20%;
+  --muted: 220 10% 15%;
   --muted-foreground: 215 20% 65%;
 
-  --accent: 215 50% 45%;
+  --accent: 215 70% 50%;
   --accent-foreground: 0 0% 100%;
 
   --destructive: 0 62% 30%;
   --destructive-foreground: 210 20% 98%;
 
-  --border: 220 10% 20%;
-  --input: 220 10% 20%;
-  --ring: 215 50% 45%;
+  --border: 220 10% 15%;
+  --input: 220 10% 15%;
+  --ring: 215 70% 50%;
 
-  --radius: 0.5rem;
+  --radius: 0.75rem;
 }
 
 @layer base {
@@ -104,13 +103,16 @@
   }
   body {
     @apply font-sans antialiased bg-background text-foreground;
+    background-image: 
+      radial-gradient(at 0% 0%, hsla(215, 70%, 50%, 0.05) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, hsla(222, 15%, 15%, 0.1) 0px, transparent 50%);
+    background-attachment: fixed;
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-display tracking-tight;
   }
 }
 
-/* Custom Scrollbar for sleekness */
 ::-webkit-scrollbar {
   width: 10px;
 }
@@ -118,8 +120,5 @@
   @apply bg-background;
 }
 ::-webkit-scrollbar-thumb {
-  @apply bg-secondary rounded-full;
-}
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-muted-foreground/50;
+  @apply bg-primary/20 rounded-full border-2 border-background hover:bg-primary/40 transition-colors;
 }

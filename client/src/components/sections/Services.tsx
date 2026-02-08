@@ -1,27 +1,27 @@
 import { motion } from "framer-motion";
-import { Sparkles, ShieldCheck, Eye, Zap } from "lucide-react";
+import { Sparkles, ShieldCheck, Eye, Zap, Wind, Cpu, Activity, Gauge } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 
 const services = [
   {
+    icon: Wind,
+    title: "Klima Uređaji",
+    description: "Punjenje (5k), Dezinfekcija (3k), Combo cena (6.5k). Kompletna provera i održavanje.",
+  },
+  {
+    icon: Cpu,
+    title: "Softverske Greške",
+    description: "Dpf samo softverski ili sa vadjenjem, egr, adblue rešenja. Profesionalna dijagnostika.",
+  },
+  {
     icon: Sparkles,
-    title: "Duboko Poliranje",
-    description: "Višestepeno brušenje i mašinsko poliranje za uklanjanje oksidacije i žutila sa površine fara.",
+    title: "Restauracija Farova",
+    description: "Cena 5k sa polimerizacijom. Vraćanje fabričkog sjaja i dugotrajna zaštita sočiva.",
   },
   {
-    icon: ShieldCheck,
-    title: "UV Zaštita",
-    description: "Nanošenje vrhunskog UV-otpornog premaza koji sprečava ponovno matiranje i oštećenja.",
-  },
-  {
-    icon: Eye,
-    title: "Optička Jasnoća",
-    description: "Vraćanje do 100% originalne providnosti sočiva za maksimalnu vidljivost tokom noćne vožnje.",
-  },
-  {
-    icon: Zap,
-    title: "Keramički Premaz",
-    description: "Napredni keramički sloj za hidrofobna svojstva i dugotrajnu otpornost na spoljne uticaje.",
+    icon: Gauge,
+    title: "Chip Tuning Stage 1",
+    description: "Optimizacija performansi motora (150-300e u zavisnosti od starosti auta).",
   },
 ];
 
@@ -34,7 +34,7 @@ export function Services() {
             Naša Ekspertiza
           </h2>
           <h3 className="text-4xl md:text-6xl font-display font-bold text-white">
-            Precizne Usluge
+            Usluge i Cene
           </h3>
         </div>
 
@@ -47,15 +47,16 @@ export function Services() {
               viewport={{ once: true }}
               transition={{ delay: index * 0.1, duration: 0.5 }}
             >
-              <Card className="bg-card/50 border-white/5 hover:border-primary/50 transition-all duration-500 hover:shadow-2xl hover:shadow-primary/10 group h-full backdrop-blur-md p-8">
-                <CardHeader className="p-0 mb-6">
+              <Card className="bg-card/40 border-white/5 hover:border-primary/40 transition-all duration-500 hover:shadow-2xl hover:shadow-primary/10 group h-full backdrop-blur-xl p-8 relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-3xl -mr-16 -mt-16 group-hover:bg-primary/10 transition-colors" />
+                <CardHeader className="p-0 mb-6 relative z-10">
                   <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-all duration-300 group-hover:scale-110">
                     <service.icon className="w-8 h-8 text-primary" />
                   </div>
                   <CardTitle className="text-3xl text-white font-display mb-4">{service.title}</CardTitle>
                 </CardHeader>
-                <CardContent className="p-0">
-                  <CardDescription className="text-gray-300 text-xl leading-relaxed">
+                <CardContent className="p-0 relative z-10">
+                  <CardDescription className="text-gray-200 text-xl leading-relaxed font-normal">
                     {service.description}
                   </CardDescription>
                 </CardContent>

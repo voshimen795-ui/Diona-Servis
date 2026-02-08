@@ -27,9 +27,12 @@ export function Hero() {
             <h2 className="text-primary font-medium tracking-[0.2em] mb-4 text-sm uppercase">
               Diona Premium Detailing
             </h2>
-            <h1 className="text-6xl md:text-8xl font-display font-bold text-white mb-6 leading-tight">
-              DIONA <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-white/50 text-5xl md:text-7xl">
+            <h1 className="text-7xl md:text-9xl font-display font-bold mb-6 leading-tight tracking-tighter">
+              <span className="inline-block text-transparent bg-clip-text bg-gradient-to-br from-white via-primary to-primary/40 animate-gradient-x">
+                DIONA
+              </span>
+              <br />
+              <span className="text-white/80 text-4xl md:text-6xl tracking-normal">
                 Savršen Sjaj Farova
               </span>
             </h1>

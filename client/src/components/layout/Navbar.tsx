@@ -29,7 +29,7 @@ export function Navbar() {
 
   const navLinks = [
     { name: "Usluge", href: "#services" },
-    { name: "Proces", href: "#process" },
+    { name: "Galerija", href: "/galerija", isPage: true },
     { name: "O nama", href: "#about" },
   ];
 
@@ -58,15 +58,23 @@ export function Navbar() {
 
           {/* Desktop Nav */}
           <div className="hidden md:flex items-center space-x-1 border border-white/10 rounded-full px-1 py-1 bg-white/[0.03] backdrop-blur-sm">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="px-5 py-2 text-sm font-display font-semibold text-gray-300 hover:text-white hover:bg-white/10 rounded-full transition-all tracking-wide"
-              >
-                {link.name}
-              </a>
-            ))}
+            {navLinks.map((link) =>
+              'isPage' in link && link.isPage ? (
+                <Link key={link.name} href={link.href}>
+                  <a className="px-5 py-2 text-sm font-display font-semibold text-gray-300 hover:text-white hover:bg-white/10 rounded-full transition-all tracking-wide">
+                    {link.name}
+                  </a>
+                </Link>
+              ) : (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  className="px-5 py-2 text-sm font-display font-semibold text-gray-300 hover:text-white hover:bg-white/10 rounded-full transition-all tracking-wide"
+                >
+                  {link.name}
+                </a>
+              )
+            )}
           </div>
         </div>
 
@@ -101,16 +109,27 @@ export function Navbar() {
       {isMobileMenuOpen && (
         <div className="md:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-white/10 p-6 flex flex-col space-y-6 animate-in slide-in-from-top-5">
           <div className="flex flex-col space-y-2">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="text-xl font-display font-bold text-gray-200 hover:text-primary transition-colors py-2"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                {link.name}
-              </a>
-            ))}
+            {navLinks.map((link) =>
+              'isPage' in link && link.isPage ? (
+                <Link key={link.name} href={link.href}>
+                  <a
+                    className="text-xl font-display font-bold text-gray-200 hover:text-primary transition-colors py-2"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    {link.name}
+                  </a>
+                </Link>
+              ) : (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  className="text-xl font-display font-bold text-gray-200 hover:text-primary transition-colors py-2"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  {link.name}
+                </a>
+              )
+            )}
           </div>
           
           <div className="flex items-center gap-6 py-2 border-t border-white/5 pt-6">

@@ -27,12 +27,16 @@ export function Hero() {
             <h2 className="text-primary font-medium tracking-[0.2em] mb-4 text-sm uppercase">
               Diona Premium Detailing
             </h2>
-            <h1 className="text-7xl md:text-9xl font-display font-bold mb-6 leading-tight tracking-tighter">
-              <span className="inline-block text-transparent bg-clip-text bg-gradient-to-br from-white via-primary to-primary/40 animate-gradient-x">
+            <h1 className="text-7xl md:text-9xl font-display font-bold mb-6 leading-tight tracking-tighter relative">
+              <span className="relative z-10 inline-block text-transparent bg-clip-text bg-gradient-to-br from-white via-white to-primary animate-gradient-x drop-shadow-[0_0_15px_rgba(255,255,255,0.4)]">
                 DIONA
               </span>
+              {/* Layered Glows */}
+              <div className="absolute inset-0 -z-10 blur-3xl opacity-30 bg-primary translate-y-4" />
+              <div className="absolute inset-0 -z-10 blur-2xl opacity-20 bg-white" />
+              
               <br />
-              <span className="text-white/80 text-4xl md:text-6xl tracking-normal">
+              <span className="text-white/90 text-4xl md:text-6xl tracking-normal block mt-2 drop-shadow-sm">
                 Savršen Sjaj Farova
               </span>
             </h1>
@@ -42,10 +46,10 @@ export function Hero() {
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button size="lg" className="bg-primary hover:bg-primary/90 text-white rounded-full px-10 h-14 text-lg">
+              <Button size="lg" className="bg-primary hover:bg-primary/90 text-white rounded-full px-10 h-14 text-lg font-bold shadow-[0_0_20px_rgba(var(--primary),0.3)]">
                 Zakažite Termin
               </Button>
-              <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white/10 rounded-full px-10 h-14 text-lg group">
+              <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white/10 rounded-full px-10 h-14 text-lg font-semibold group">
                 Naše Usluge
                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Button>

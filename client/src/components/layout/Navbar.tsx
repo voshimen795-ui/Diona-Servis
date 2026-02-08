@@ -30,7 +30,7 @@ export function Navbar() {
   const navLinks = [
     { name: "Usluge", href: "#services" },
     { name: "Galerija", href: "/galerija", isPage: true },
-    { name: "O nama", href: "#contact" },
+    { name: "O nama", href: "#about" },
   ];
 
   const socialLinks = [
@@ -91,9 +91,11 @@ export function Navbar() {
               </a>
             ))}
           </div>
-          <Button className="bg-primary hover:bg-primary/90 text-white rounded-full px-8 font-display font-bold shadow-lg shadow-primary/20 border border-primary/30">
-            Kontakt
-          </Button>
+          <a href="#contact">
+            <Button className="bg-primary hover:bg-primary/90 text-white rounded-full px-8 font-display font-bold shadow-lg shadow-primary/20 border border-primary/30">
+              Kontakt
+            </Button>
+          </a>
         </div>
 
         {/* Mobile Toggle */}
@@ -145,9 +147,11 @@ export function Navbar() {
             ))}
           </div>
 
-          <Button className="w-full bg-primary hover:bg-primary/90 text-white rounded-full py-6 text-lg font-bold">
-            Kontakt
-          </Button>
+          <a href="#contact" onClick={() => setIsMobileMenuOpen(false)}>
+            <Button className="w-full bg-primary hover:bg-primary/90 text-white rounded-full py-6 text-lg font-bold">
+              Kontakt
+            </Button>
+          </a>
         </div>
       )}
     </nav>

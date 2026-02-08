@@ -13,8 +13,8 @@ const TikTokIcon = ({ className }: { className?: string }) => (
 
 export function Footer() {
   const socialLinks = [
-    { icon: Instagram, href: "#", label: "Instagram" },
-    { icon: TikTokIcon, href: "#", label: "TikTok" },
+    { icon: Instagram, href: "https://www.instagram.com/dionaservisbg/", label: "Instagram" },
+    { icon: TikTokIcon, href: "https://www.tiktok.com/@dionaservisbg", label: "TikTok" },
     { icon: Mail, href: "#", label: "Email" },
   ];
 

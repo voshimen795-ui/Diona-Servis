@@ -1,19 +1,29 @@
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import heroBg from "@/assets/hero-headlight.png";
 
 export function Hero() {
+  const [scrollY, setScrollY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => setScrollY(window.scrollY);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
     <section className="relative h-screen min-h-[800px] flex items-center justify-center overflow-hidden">
-      {/* Background Image with Overlay */}
+      {/* Background Image with Parallax */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent z-10" />
         <div className="absolute inset-0 bg-background/40 z-10" />
         <img
           src={heroBg}
           alt="Luxury car headlight detail"
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover will-change-transform"
+          style={{ transform: `translateY(${scrollY * 0.4}px) scale(1.1)` }}
         />
       </div>
 

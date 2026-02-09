@@ -30,7 +30,6 @@ export function About() {
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-1000"
               />
             </div>
-            {/* Decorative element */}
             <div className="absolute -bottom-10 -right-10 w-48 h-48 bg-primary/30 rounded-full blur-3xl opacity-50" />
           </motion.div>
 
@@ -55,12 +54,19 @@ export function About() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {features.map((feature, i) => (
-                <div key={i} className="flex items-center space-x-4">
-                  <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center">
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, x: 20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.3 + i * 0.1, duration: 0.5 }}
+                  className="flex items-center space-x-4 group"
+                >
+                  <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center group-hover:bg-primary/40 group-hover:scale-110 transition-all duration-300">
                     <Check className="w-4 h-4 text-primary" />
                   </div>
                   <span className="text-gray-200 font-medium text-lg">{feature}</span>
-                </div>
+                </motion.div>
               ))}
             </div>
           </motion.div>

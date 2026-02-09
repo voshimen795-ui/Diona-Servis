@@ -1,8 +1,58 @@
-import { useState } from "react";
+import { useState, useRef, MouseEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Wind, Cpu, Gauge, Award, X, Check } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+
+function GlowCard({ children, onClick, className, testId }: { children: React.ReactNode; onClick: () => void; className?: string; testId?: string }) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [glowPos, setGlowPos] = useState({ x: 0, y: 0 });
+  const [isHovered, setIsHovered] = useState(false);
+
+  const handleMouseMove = (e: MouseEvent) => {
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    setGlowPos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+  };
+
+  return (
+    <div
+      ref={cardRef}
+      data-testid={testId}
+      onClick={onClick}
+      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onClick(); } }}
+      onMouseMove={handleMouseMove}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      className={`relative ${className}`}
+      style={{ cursor: "pointer" }}
+      role="button"
+      tabIndex={0}
+    >
+      {isHovered && (
+        <div
+          className="absolute pointer-events-none z-0 transition-opacity duration-300"
+          style={{
+            left: glowPos.x - 150,
+            top: glowPos.y - 150,
+            width: 300,
+            height: 300,
+            background: "radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%)",
+          }}
+        />
+      )}
+      {isHovered && (
+        <div
+          className="absolute inset-0 pointer-events-none z-0 rounded-[inherit] opacity-100"
+          style={{
+            background: `radial-gradient(600px circle at ${glowPos.x}px ${glowPos.y}px, rgba(59,130,246,0.06), transparent 40%)`,
+          }}
+        />
+      )}
+      {children}
+    </div>
+  );
+}
 
 const services = [
   {
@@ -89,33 +139,37 @@ export function Services() {
               viewport={{ once: true }}
               transition={{ delay: index * 0.1, duration: 0.5 }}
             >
-              <Card
-                data-testid={`card-service-${index}`}
+              <GlowCard
+                testId={`card-service-${index}`}
                 onClick={() => setSelectedService(service)}
-                className="bg-card/40 border-white/5 hover:border-primary/40 transition-all duration-500 hover:shadow-2xl hover:shadow-primary/10 group h-full backdrop-blur-xl p-8 relative overflow-hidden cursor-pointer active:scale-[0.98]"
+                className="rounded-3xl overflow-hidden h-full"
               >
-                {service.hasWarranty && (
-                  <div className="absolute top-4 right-4 bg-primary/20 backdrop-blur-md border border-primary/30 px-3 py-1.5 rounded-full z-20 flex items-center gap-1.5">
-                    <Award className="w-3.5 h-3.5 text-primary" />
-                    <span className="text-[11px] font-bold text-primary uppercase tracking-wider">Garancija</span>
-                  </div>
-                )}
-                <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-3xl -mr-16 -mt-16 group-hover:bg-primary/10 transition-colors" />
-                <CardHeader className="p-0 mb-6 relative z-10">
-                  <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-all duration-300 group-hover:scale-110">
-                    <service.icon className="w-8 h-8 text-primary" />
-                  </div>
-                  <CardTitle className="text-3xl text-white font-display mb-4">{service.title}</CardTitle>
-                </CardHeader>
-                <CardContent className="p-0 relative z-10">
-                  <CardDescription className="text-gray-200 text-xl leading-relaxed font-normal">
-                    {service.description}
-                  </CardDescription>
-                  <p className="text-primary/70 text-sm mt-4 font-medium group-hover:text-primary transition-colors">
-                    Kliknite za detalje →
-                  </p>
-                </CardContent>
-              </Card>
+                <Card
+                  className="bg-card/40 border-white/5 hover:border-primary/40 transition-all duration-500 hover:shadow-2xl hover:shadow-primary/10 group h-full backdrop-blur-xl p-8 relative overflow-hidden active:scale-[0.98]"
+                >
+                  {service.hasWarranty && (
+                    <div className="absolute top-4 right-4 bg-primary/20 backdrop-blur-md border border-primary/30 px-3 py-1.5 rounded-full z-20 flex items-center gap-1.5">
+                      <Award className="w-3.5 h-3.5 text-primary" />
+                      <span className="text-[11px] font-bold text-primary uppercase tracking-wider">Garancija</span>
+                    </div>
+                  )}
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-3xl -mr-16 -mt-16 group-hover:bg-primary/10 transition-colors" />
+                  <CardHeader className="p-0 mb-6 relative z-10">
+                    <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-all duration-300 group-hover:scale-110">
+                      <service.icon className="w-8 h-8 text-primary" />
+                    </div>
+                    <CardTitle className="text-3xl text-white font-display mb-4">{service.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent className="p-0 relative z-10">
+                    <CardDescription className="text-gray-200 text-xl leading-relaxed font-normal">
+                      {service.description}
+                    </CardDescription>
+                    <p className="text-primary/70 text-sm mt-4 font-medium group-hover:text-primary transition-colors">
+                      Kliknite za detalje →
+                    </p>
+                  </CardContent>
+                </Card>
+              </GlowCard>
             </motion.div>
           ))}
         </div>

@@ -1,6 +1,6 @@
+import { motion } from "framer-motion";
 import { Instagram, Mail } from "lucide-react";
 
-// Custom TikTok Icon
 const TikTokIcon = ({ className }: { className?: string }) => (
   <svg 
     viewBox="0 0 24 24" 
@@ -21,7 +21,13 @@ export function Footer() {
   return (
     <footer className="bg-secondary/50 border-t border-white/5 py-16">
       <div className="container mx-auto px-6">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-8">
+        <motion.div
+          className="flex flex-col md:flex-row justify-between items-center gap-8"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
           <div className="text-3xl font-display font-bold tracking-[0.2em] text-white uppercase">
             Diona
           </div>
@@ -31,18 +37,23 @@ export function Footer() {
           </div>
 
           <div className="flex space-x-6">
-            {socialLinks.map((social) => (
-              <a
+            {socialLinks.map((social, i) => (
+              <motion.a
                 key={social.label}
                 href={social.href}
                 className="text-gray-400 hover:text-primary transition-all hover:scale-110"
                 aria-label={social.label}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.2 + i * 0.1, duration: 0.4 }}
+                whileHover={{ scale: 1.2 }}
               >
                 <social.icon className="w-6 h-6" />
-              </a>
+              </motion.a>
             ))}
           </div>
-        </div>
+        </motion.div>
       </div>
     </footer>
   );

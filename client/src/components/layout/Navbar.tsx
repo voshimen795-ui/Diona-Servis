@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { Menu, X, Instagram, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { motion } from "framer-motion";
 
-// Custom TikTok Icon as it's not in Lucide by default
 const TikTokIcon = ({ className }: { className?: string }) => (
   <svg 
     viewBox="0 0 24 24" 
@@ -18,19 +18,33 @@ const TikTokIcon = ({ className }: { className?: string }) => (
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
+  const [location] = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
+
+      if (location !== "/") return;
+      const sections = ["services", "gallery", "about", "contact"];
+      let current = "";
+      for (const id of sections) {
+        const el = document.getElementById(id);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 200) current = id;
+        }
+      }
+      setActiveSection(current);
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [location]);
 
   const navLinks = [
-    { name: "Usluge", href: "#services" },
-    { name: "Galerija", href: "/galerija", isPage: true },
-    { name: "O nama", href: "#about" },
+    { name: "Usluge", href: "#services", sectionId: "services" },
+    { name: "Galerija", href: "/galerija", isPage: true, sectionId: "gallery" },
+    { name: "O nama", href: "#about", sectionId: "about" },
   ];
 
   const socialLinks = [
@@ -38,6 +52,12 @@ export function Navbar() {
     { icon: TikTokIcon, href: "https://www.tiktok.com/@dionaservisbg", label: "TikTok" },
     { icon: Mail, href: "#", label: "Email" },
   ];
+
+  const isActive = (link: typeof navLinks[number]) => {
+    if (link.isPage) return location === link.href;
+    if (location !== "/") return false;
+    return activeSection === link.sectionId;
+  };
 
   return (
     <nav
@@ -51,30 +71,50 @@ export function Navbar() {
       <div className="container mx-auto px-6 flex items-center justify-between">
         <div className="flex items-center gap-8">
           <Link href="/">
-            <a className="text-3xl font-display font-bold tracking-widest text-white uppercase hover:opacity-80 transition-opacity">
+            <span className="text-3xl font-display font-bold tracking-widest text-white uppercase hover:opacity-80 transition-opacity cursor-pointer">
               Diona
-            </a>
+            </span>
           </Link>
 
-          {/* Desktop Nav */}
-          <div className="hidden md:flex items-center space-x-1 border border-white/10 rounded-full px-1.5 py-1.5 bg-white/[0.03] backdrop-blur-sm">
-            {navLinks.map((link) =>
-              'isPage' in link && link.isPage ? (
+          <div className="hidden md:flex items-center space-x-1 border border-white/10 rounded-full px-1.5 py-1.5 bg-white/[0.03] backdrop-blur-sm relative">
+            {navLinks.map((link) => {
+              const active = isActive(link);
+              return link.isPage ? (
                 <Link key={link.name} href={link.href}>
-                  <a className="px-6 py-2.5 text-base font-display font-semibold text-gray-300 hover:text-white hover:bg-white/10 rounded-full transition-all tracking-wide">
-                    {link.name}
-                  </a>
+                  <span className={cn(
+                    "relative px-6 py-2.5 text-base font-display font-semibold rounded-full transition-all tracking-wide cursor-pointer",
+                    active ? "text-white" : "text-gray-300 hover:text-white hover:bg-white/10"
+                  )}>
+                    {active && (
+                      <motion.div
+                        layoutId="activeNav"
+                        className="absolute inset-0 bg-primary/20 rounded-full border border-primary/30"
+                        transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
+                      />
+                    )}
+                    <span className="relative z-10">{link.name}</span>
+                  </span>
                 </Link>
               ) : (
                 <a
                   key={link.name}
                   href={link.href}
-                  className="px-6 py-2.5 text-base font-display font-semibold text-gray-300 hover:text-white hover:bg-white/10 rounded-full transition-all tracking-wide"
+                  className={cn(
+                    "relative px-6 py-2.5 text-base font-display font-semibold rounded-full transition-all tracking-wide",
+                    active ? "text-white" : "text-gray-300 hover:text-white hover:bg-white/10"
+                  )}
                 >
-                  {link.name}
+                  {active && (
+                    <motion.div
+                      layoutId="activeNav"
+                      className="absolute inset-0 bg-primary/20 rounded-full border border-primary/30"
+                      transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
+                    />
+                  )}
+                  <span className="relative z-10">{link.name}</span>
                 </a>
-              )
-            )}
+              );
+            })}
           </div>
         </div>
 
@@ -84,6 +124,8 @@ export function Navbar() {
               <a
                 key={social.label}
                 href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-gray-400 hover:text-primary transition-colors group"
                 aria-label={social.label}
               >
@@ -98,7 +140,6 @@ export function Navbar() {
           </a>
         </div>
 
-        {/* Mobile Toggle */}
         <button
           className="md:hidden text-white p-2"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -107,19 +148,24 @@ export function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-white/10 p-6 flex flex-col space-y-6 animate-in slide-in-from-top-5">
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -10 }}
+          transition={{ duration: 0.2 }}
+          className="md:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-white/10 p-6 flex flex-col space-y-6"
+        >
           <div className="flex flex-col space-y-2">
             {navLinks.map((link) =>
-              'isPage' in link && link.isPage ? (
+              link.isPage ? (
                 <Link key={link.name} href={link.href}>
-                  <a
-                    className="text-xl font-display font-bold text-gray-200 hover:text-primary transition-colors py-2"
+                  <span
+                    className="text-xl font-display font-bold text-gray-200 hover:text-primary transition-colors py-2 block cursor-pointer"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     {link.name}
-                  </a>
+                  </span>
                 </Link>
               ) : (
                 <a
@@ -139,6 +185,8 @@ export function Navbar() {
               <a
                 key={social.label}
                 href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-gray-400"
                 aria-label={social.label}
               >
@@ -152,7 +200,7 @@ export function Navbar() {
               Kontakt
             </Button>
           </a>
-        </div>
+        </motion.div>
       )}
     </nav>
   );

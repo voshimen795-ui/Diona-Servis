@@ -41,7 +41,7 @@ export function Hero() {
               <div className="absolute inset-0 -z-10 blur-3xl opacity-25 bg-primary translate-y-4" />
               <div className="absolute inset-0 -z-10 blur-2xl opacity-15 bg-white" />
             </h1>
-            <p className="text-2xl md:text-3xl font-display font-light text-white/60 tracking-[0.15em] uppercase mb-6">
+            <p className="text-2xl md:text-3xl font-display font-light text-white/60 tracking-[0.15em] uppercase -mt-1 mb-6">
               Servis
             </p>
             <h2 className="text-white/90 text-4xl md:text-6xl font-display font-bold tracking-normal mb-6 drop-shadow-sm">

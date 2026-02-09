@@ -71,8 +71,13 @@ export function Navbar() {
       <div className="container mx-auto px-6 flex items-center justify-between">
         <div className="flex items-center gap-8">
           <Link href="/">
-            <span className="text-3xl font-display font-bold tracking-widest text-white uppercase hover:opacity-80 transition-opacity cursor-pointer">
-              Diona
+            <span className="hover:opacity-80 transition-opacity cursor-pointer flex flex-col items-start leading-none">
+              <span className="text-3xl font-display font-bold tracking-widest text-white uppercase">
+                Diona
+              </span>
+              <span className="text-[10px] font-display font-light text-white/50 tracking-[0.25em] uppercase">
+                Servis
+              </span>
             </span>
           </Link>
 

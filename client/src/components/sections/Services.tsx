@@ -1,4 +1,4 @@
-import { useState, useRef, MouseEvent } from "react";
+import { useState, useRef, useEffect, MouseEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Wind, Cpu, Gauge, Award, X, Check } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -59,7 +59,7 @@ const services = [
     icon: Wind,
     title: "Klima Uređaji",
     description: "Punjenje (5 hiljada), Dezinfekcija (3 hiljade), Combo cena (6.5 hiljada). Kompletna provera i održavanje.",
-    hasWarranty: true,
+    hasWarranty: false,
     details: {
       intro: "Kompletno servisiranje auto klime sa profesionalnom opremom i certificiranim freonom.",
       items: [
@@ -67,7 +67,7 @@ const services = [
         { name: "Dezinfekcija klime", price: "3.000 RSD", desc: "Uklanjanje bakterija, gljivica i neprijatnih mirisa iz ventilacionog sistema." },
         { name: "Combo paket", price: "6.500 RSD", desc: "Punjenje + dezinfekcija po povoljnijoj ceni. Kompletna provera i servis." },
       ],
-      warranty: "Garancija na punjenje klime i kvalitet freona.",
+      warranty: "",
     },
   },
   {
@@ -91,20 +91,20 @@ const services = [
     icon: Sparkles,
     title: "Restauracija Farova",
     description: "Cena 5 hiljada sa polimerizacijom. Vraćanje fabričkog sjaja i dugotrajna zaštita sočiva.",
-    hasWarranty: true,
+    hasWarranty: false,
     details: {
       intro: "Višestepeni proces restauracije koji vraća potpunu providnost i štiti far od budućeg oštećenja.",
       items: [
         { name: "Kompletna restauracija", price: "5.000 RSD", desc: "Brušenje, poliranje i polimerizacija za trajnu zaštitu. Uklanjamo žutilo, oksidaciju i ogrebotine." },
       ],
-      warranty: "Garancija na trajnost polimerizacije i jasnoću fara.",
+      warranty: "",
     },
   },
   {
     icon: Gauge,
     title: "Chip Tuning Stage 1",
     description: "Optimizacija performansi motora (150-300e u zavisnosti od starosti auta).",
-    hasWarranty: true,
+    hasWarranty: false,
     details: {
       intro: "Optimizacija ECU softvera za veću snagu, bolji obrtni moment i manji potrošnju goriva.",
       items: [
@@ -117,6 +117,15 @@ const services = [
 
 export function Services() {
   const [selectedService, setSelectedService] = useState<typeof services[number] | null>(null);
+
+  useEffect(() => {
+    if (selectedService) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => { document.body.style.overflow = ""; };
+  }, [selectedService]);
 
   return (
     <section id="services" className="py-32 bg-background relative">
@@ -196,7 +205,7 @@ export function Services() {
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ duration: 0.3, ease: "easeOut" }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-card border border-white/10 rounded-3xl p-8 md:p-10 shadow-2xl"
+              className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto overflow-x-hidden bg-card border border-white/10 rounded-3xl p-8 md:p-10 shadow-2xl"
             >
               {/* Close Button */}
               <button
@@ -207,8 +216,7 @@ export function Services() {
                 <X className="w-5 h-5" />
               </button>
 
-              {/* Decorative glow */}
-              <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl -mr-32 -mt-32" />
+              <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
 
               <div className="relative z-10">
                 {/* Header */}

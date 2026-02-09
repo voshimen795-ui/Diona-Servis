@@ -35,21 +35,21 @@ export function Hero() {
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
             <h2 className="text-primary font-medium tracking-[0.2em] mb-4 text-sm uppercase">
-              Diona Premium Detailing
+              Profesionalni Auto Servis
             </h2>
-            <h1 className="text-7xl md:text-9xl font-display font-bold mb-6 leading-tight tracking-tighter relative">
+            <h1 className="text-7xl md:text-9xl font-display font-bold mb-2 leading-tight tracking-tighter relative">
               <span className="relative z-10 inline-block text-transparent bg-clip-text bg-gradient-to-br from-white via-white to-primary animate-gradient-x drop-shadow-[0_0_12px_rgba(255,255,255,0.3)]">
                 DIONA
               </span>
-              {/* Layered Glows - reduced intensity */}
               <div className="absolute inset-0 -z-10 blur-3xl opacity-25 bg-primary translate-y-4" />
               <div className="absolute inset-0 -z-10 blur-2xl opacity-15 bg-white" />
-              
-              <br />
-              <span className="text-white/90 text-4xl md:text-6xl tracking-normal block mt-2 drop-shadow-sm">
-                Savršen Sjaj Farova
-              </span>
             </h1>
+            <p className="text-2xl md:text-3xl font-display font-light text-white/60 tracking-[0.15em] uppercase mb-6">
+              Servis
+            </p>
+            <h2 className="text-white/90 text-4xl md:text-6xl font-display font-bold tracking-normal mb-6 drop-shadow-sm">
+              Savršen Sjaj Farova
+            </h2>
             <p className="text-lg md:text-xl text-gray-400 mb-8 max-w-xl leading-relaxed font-light">
               Diona je specijalizovana za profesionalno poliranje i zaštitu farova. 
               Vraćamo fabrički sjaj i osiguravamo vašu bezbednost na putu.

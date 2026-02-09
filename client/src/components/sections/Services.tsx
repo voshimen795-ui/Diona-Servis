@@ -8,7 +8,7 @@ const services = [
   {
     icon: Wind,
     title: "Klima Uređaji",
-    description: "Punjenje (5k), Dezinfekcija (3k), Combo cena (6.5k). Kompletna provera i održavanje.",
+    description: "Punjenje (5 hiljada), Dezinfekcija (3 hiljade), Combo cena (6.5 hiljada). Kompletna provera i održavanje.",
     hasWarranty: true,
     details: {
       intro: "Kompletno servisiranje auto klime sa profesionalnom opremom i certificiranim freonom.",
@@ -40,7 +40,7 @@ const services = [
   {
     icon: Sparkles,
     title: "Restauracija Farova",
-    description: "Cena 5k sa polimerizacijom. Vraćanje fabričkog sjaja i dugotrajna zaštita sočiva.",
+    description: "Cena 5 hiljada sa polimerizacijom. Vraćanje fabričkog sjaja i dugotrajna zaštita sočiva.",
     hasWarranty: true,
     details: {
       intro: "Višestepeni proces restauracije koji vraća potpunu providnost i štiti far od budućeg oštećenja.",

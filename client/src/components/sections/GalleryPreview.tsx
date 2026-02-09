@@ -17,7 +17,10 @@ const afterImages = [
 
 export function GalleryPreview() {
   return (
-    <section id="gallery" className="py-32 bg-background relative overflow-hidden">
+    <section
+      id="gallery"
+      className="py-32 bg-background relative overflow-hidden"
+    >
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/[0.02] to-transparent" />
 
       <div className="container mx-auto px-6 relative z-10">
@@ -25,11 +28,14 @@ export function GalleryPreview() {
           <h2 className="text-primary font-medium tracking-[0.2em] mb-4 text-sm uppercase">
             Naši Radovi
           </h2>
+
         </div>
 
         {/* Pre (Before) */}
         <div className="mb-12">
-          <h3 className="text-3xl md:text-5xl font-display font-bold text-white mb-8 text-center">Pre</h3>
+          <h3 className="text-3xl md:text-5xl font-display font-bold text-white mb-8 text-center">
+            Pre
+          </h3>
           <div className="grid grid-cols-3 gap-4 md:gap-6">
             {beforeImages.map((src, index) => (
               <motion.div
@@ -55,7 +61,9 @@ export function GalleryPreview() {
 
         {/* Posle (After) */}
         <div className="mb-12">
-          <h3 className="text-3xl md:text-5xl font-display font-bold text-white mb-8 text-center">Posle</h3>
+          <h3 className="text-3xl md:text-5xl font-display font-bold text-white mb-8 text-center">
+            Posle
+          </h3>
           <div className="grid grid-cols-3 gap-4 md:gap-6">
             {afterImages.map((src, index) => (
               <motion.div

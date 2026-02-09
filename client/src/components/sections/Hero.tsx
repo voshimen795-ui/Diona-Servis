@@ -34,9 +34,6 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
-            <h2 className="text-primary font-medium tracking-[0.2em] mb-4 text-sm uppercase">
-              Profesionalni Auto Servis
-            </h2>
             <h1 className="text-7xl md:text-9xl font-display font-bold mb-2 leading-tight tracking-tighter relative">
               <span className="relative z-10 inline-block text-transparent bg-clip-text bg-gradient-to-br from-white via-white to-primary animate-gradient-x drop-shadow-[0_0_12px_rgba(255,255,255,0.3)]">
                 DIONA

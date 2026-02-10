@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
-import { ArrowLeft, Lock, Trash2, Mail, MailOpen, Clock, LogOut, Inbox } from "lucide-react";
+import { ArrowLeft, Lock, Trash2, Mail, MailOpen, Clock, LogOut, Inbox, ImageIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
@@ -11,6 +11,7 @@ interface Inquiry {
   name: string;
   email: string;
   message: string;
+  image: string | null;
   read: boolean;
   createdAt: string;
 }
@@ -304,6 +305,22 @@ export default function Admin() {
                           {selectedInquiry.message}
                         </p>
                       </div>
+
+                      {selectedInquiry.image && (
+                        <div className="mb-8">
+                          <div className="flex items-center gap-2 mb-3 text-gray-400 text-sm">
+                            <ImageIcon className="w-4 h-4" />
+                            <span>Slika saobraćajne</span>
+                          </div>
+                          <a href={selectedInquiry.image} target="_blank" rel="noopener noreferrer">
+                            <img
+                              src={selectedInquiry.image}
+                              alt="Slika saobraćajne dozvole"
+                              className="max-h-80 rounded-2xl border border-white/10 object-contain hover:opacity-90 transition-opacity cursor-pointer"
+                            />
+                          </a>
+                        </div>
+                      )}
 
                       <div className="flex items-center gap-3">
                         <Button

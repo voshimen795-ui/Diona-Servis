@@ -8,6 +8,7 @@ export const inquiries = pgTable("inquiries", {
   name: text("name").notNull(),
   email: text("email").notNull(),
   message: text("message").notNull(),
+  image: text("image"),
   read: boolean("read").default(false),
   createdAt: timestamp("created_at").defaultNow(),
 });

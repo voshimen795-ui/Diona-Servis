@@ -1,15 +1,42 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { CheckCircle, Loader2 } from "lucide-react";
+import { CheckCircle, Loader2, Upload, X, ImageIcon } from "lucide-react";
 
 export function Contact() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [image, setImage] = useState<string | null>(null);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (file.size > 5 * 1024 * 1024) {
+      alert("Slika je prevelika. Maksimalna veličina je 5MB.");
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      const base64 = reader.result as string;
+      setImage(base64);
+      setImagePreview(base64);
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const removeImage = () => {
+    setImage(null);
+    setImagePreview(null);
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -20,13 +47,15 @@ export function Contact() {
       const res = await fetch("/api/inquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message }),
+        body: JSON.stringify({ name, email, message, image }),
       });
       if (!res.ok) throw new Error();
       setStatus("success");
       setName("");
       setEmail("");
       setMessage("");
+      setImage(null);
+      setImagePreview(null);
     } catch {
       setStatus("error");
     }
@@ -132,6 +161,57 @@ export function Contact() {
                   onChange={(e) => setMessage(e.target.value)}
                   required
                   className="bg-background/50 border-white/10 text-white placeholder:text-gray-700 focus:border-primary/50 min-h-[160px] text-lg rounded-xl"
+                />
+              </motion.div>
+
+              <motion.div
+                className="space-y-3"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.55, duration: 0.5 }}
+              >
+                <label className="text-xs font-medium text-gray-500 uppercase tracking-widest ml-1">Slika Saobraćajne (opciono)</label>
+                
+                {imagePreview ? (
+                  <div className="relative inline-block">
+                    <img
+                      src={imagePreview}
+                      alt="Priložena slika saobraćajne"
+                      className="max-h-48 rounded-xl border border-white/10 object-contain"
+                    />
+                    <button
+                      type="button"
+                      onClick={removeImage}
+                      className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-red-500/90 text-white flex items-center justify-center hover:bg-red-500 transition-colors"
+                      data-testid="button-remove-image"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+                ) : (
+                  <div
+                    onClick={() => fileInputRef.current?.click()}
+                    className="flex flex-col items-center justify-center gap-3 py-8 px-4 border-2 border-dashed border-white/10 hover:border-primary/40 rounded-xl bg-background/30 cursor-pointer transition-colors group/upload"
+                    data-testid="upload-area"
+                  >
+                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center group-hover/upload:bg-primary/20 transition-colors">
+                      <ImageIcon className="w-6 h-6 text-primary" />
+                    </div>
+                    <div className="text-center">
+                      <p className="text-gray-300 text-sm font-medium">Kliknite da priložite sliku</p>
+                      <p className="text-gray-600 text-xs mt-1">JPG, PNG do 5MB</p>
+                    </div>
+                  </div>
+                )}
+
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={handleImageChange}
+                  className="hidden"
+                  data-testid="input-image"
                 />
               </motion.div>
 

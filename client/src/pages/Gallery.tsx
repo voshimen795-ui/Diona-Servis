@@ -1,16 +1,16 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
 import { ArrowLeft, X, ChevronLeft, ChevronRight, Image, Film, LayoutGrid } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const photos = [
-  { src: "/media/1000010621.jpg", alt: "Diona rad 1" },
-  { src: "/media/1000010624.jpg", alt: "Diona rad 2" },
-  { src: "/media/1000010627.jpg", alt: "Diona rad 3" },
-  { src: "/media/1000010630.jpg", alt: "Diona rad 4" },
-  { src: "/media/1000010653.jpg", alt: "Diona rad 5" },
-  { src: "/media/1000010656.jpg", alt: "Diona rad 6" },
+  { src: "/media/1000010621.jpg", alt: "Restauracija farova pre tretmana - Diona Servis Beograd" },
+  { src: "/media/1000010624.jpg", alt: "Poliranje farova rezultat - Diona Servis Beograd" },
+  { src: "/media/1000010627.jpg", alt: "Farovi pre restauracije - profesionalno poliranje Diona" },
+  { src: "/media/1000010630.jpg", alt: "Farovi posle restauracije - fabrički sjaj Diona Servis" },
+  { src: "/media/1000010653.jpg", alt: "Auto detailing farova - Diona Servis Beograd" },
+  { src: "/media/1000010656.jpg", alt: "Završen rad na farovima - Diona Servis rezultati" },
 ];
 
 const videos = [
@@ -27,6 +27,11 @@ type FilterType = "all" | "photos" | "videos";
 export default function Gallery() {
   const [filter, setFilter] = useState<FilterType>("all");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    document.title = "Galerija Radova | Diona Servis Beograd - Restauracija Farova";
+    return () => { document.title = "Diona Servis Beograd | Restauracija Farova, Chip Tuning, Klima Servis"; };
+  }, []);
 
   const filters: { label: string; value: FilterType; icon: typeof LayoutGrid }[] = [
     { label: "Sve", value: "all", icon: LayoutGrid },

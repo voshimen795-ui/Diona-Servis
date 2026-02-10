@@ -33,7 +33,7 @@ export function Footer() {
           </div>
           
           <div className="text-gray-500 text-base font-medium">
-            &copy; {new Date().getFullYear()} Diona Detailing. Sva prava zadržana.
+            &copy; 2002 Diona Servis. Sva prava zadržana.
           </div>
 
           <div className="flex space-x-6">

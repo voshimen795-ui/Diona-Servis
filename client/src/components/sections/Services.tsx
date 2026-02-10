@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, MouseEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, Wind, Cpu, Gauge, Award, X, Check } from "lucide-react";
+import { Sparkles, Wind, Cpu, Gauge, Award, X, Check, Wrench, Phone } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
@@ -98,6 +98,23 @@ const services = [
         { name: "Kompletna restauracija", price: "5.000 RSD", desc: "Brušenje, poliranje i polimerizacija za trajnu zaštitu. Uklanjamo žutilo, oksidaciju i ogrebotine." },
       ],
       warranty: "",
+    },
+  },
+  {
+    icon: Wrench,
+    title: "Mali Servis",
+    description: "Zamena filtera za vazduh, kabinu, ulje i gorivo. Cena zavisi od modela vozila.",
+    hasWarranty: false,
+    details: {
+      intro: "Kompletna zamena svih filtera za optimalan rad vašeg vozila. Pozovite nas za tačnu cenu za vaš model.",
+      items: [
+        { name: "Filter za vazduh", price: "Zavisi od modela", desc: "Zamena filtera za vazduh za čist protok i bolju efikasnost motora." },
+        { name: "Filter za kabinu", price: "Zavisi od modela", desc: "Zamena kabinskog filtera za čist vazduh u unutrašnjosti vozila." },
+        { name: "Filter za ulje", price: "Zavisi od modela", desc: "Zamena filtera za ulje za bolju zaštitu motora i duži vek trajanja." },
+        { name: "Filter goriva", price: "Zavisi od modela", desc: "Zamena filtera goriva za optimalan rad sistema za ubrizgavanje." },
+      ],
+      warranty: "",
+      callToAction: "Pozovite nas za izračunavanje cene: +381 1111111",
     },
   },
   {
@@ -252,7 +269,6 @@ export function Services() {
                   ))}
                 </div>
 
-                {/* Warranty Badge */}
                 {selectedService.hasWarranty && (
                   <div className="flex items-start gap-3 bg-primary/10 border border-primary/20 rounded-2xl p-5 mb-8">
                     <Award className="w-6 h-6 text-primary shrink-0 mt-0.5" />
@@ -260,6 +276,13 @@ export function Services() {
                       <h6 className="text-white font-display font-bold mb-1">Garancija</h6>
                       <p className="text-gray-300 text-sm">{selectedService.details.warranty}</p>
                     </div>
+                  </div>
+                )}
+
+                {(selectedService.details as any).callToAction && (
+                  <div className="flex items-center gap-3 bg-primary/10 border border-primary/20 rounded-2xl p-5 mb-8">
+                    <Phone className="w-6 h-6 text-primary shrink-0" />
+                    <p className="text-white font-display font-semibold text-sm">{(selectedService.details as any).callToAction}</p>
                   </div>
                 )}
 

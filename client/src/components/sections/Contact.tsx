@@ -160,6 +160,12 @@ export function Contact() {
                     "Pošaljite Upit"
                   )}
                 </Button>
+                <p className="text-center text-gray-400 text-base mt-4">
+                  ili nas pozovite{" "}
+                  <a href="tel:+3811111111" className="text-primary font-semibold hover:underline">
+                    +381 1111111
+                  </a>
+                </p>
               </motion.div>
             </form>
           )}

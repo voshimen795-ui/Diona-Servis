@@ -242,8 +242,8 @@ export function Contact() {
                 </Button>
                 <p className="text-center text-gray-400 text-base mt-4">
                   ili nas pozovite{" "}
-                  <a href="tel:+3811111111" className="text-primary font-semibold hover:underline">
-                    +381 1111111
+                  <a href="tel:+381 65 3725203 " className="text-primary font-semibold hover:underline">
+                    +381 65 3725203
                   </a>
                 </p>
               </motion.div>
